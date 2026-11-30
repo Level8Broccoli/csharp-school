@@ -827,3 +827,350 @@ void ZeichneLinie(int laenge, string zeichen)
     Console.WriteLine();
 }
 ```
+
+---
+
+## Funktionen II
+
+### Aufgabe 1
+
+```csharp
+10
+22
+True
+```
+
+---
+
+### Aufgabe 2
+
+- Fehler 1: `Quadrat(5)` wird zwar ausgeführt, aber mit dem Return-Wert passiert nichts. Er ist in der Konsole nicht ersichtlich.
+- Fehler 2: `Groesste()` liefert keinen Return-Path für `a == b`.
+
+---
+
+### Aufgabe 3
+
+a)
+```csharp
+int Maximum(int a, int b)
+{
+    if (a > b)
+        return a;
+    else if (b > a)
+        return b;
+    else
+        return a;
+}
+```
+
+b)
+```csharp
+bool IstGerade(int zahl)
+{
+    if (zahl % 2 == 0)
+        return true;
+    else
+        return false;
+}
+```
+
+c)
+```csharp
+long Fakultaet(int n)
+{
+    long f = 1;
+    int i = 1;
+    while(i < n)
+    {
+        f += f*i;
+        i++;
+    }
+    return f;
+}
+```
+
+d)
+```csharp
+long Potenz(int basis, int exponent)
+{
+    long p = 1;
+    int i = 0;
+    while(i < exponent)
+    {
+        p += basis;
+        i++;
+    }
+    return p;
+}
+```
+
+---
+
+### Aufgabe 4
+
+```csharp
+Console.Write("Nettopreis [CHF]: ");
+double netto = Convert.ToDouble(Console.ReadLine());
+Console.WriteLine("Endpreis: " + Endpreis(netto).ToString("F2") + " CHF");
+
+double MitMwst(double netto)
+{
+    return netto * 1.081;
+}
+
+double RundeAuf5Rappen(double betrag)
+{
+    return Math.Round(betrag * 20) / 20;
+}
+
+double Endpreis(double netto)
+{
+    return RundeAuf5Rappen(MitMwst(netto));
+}
+```
+
+---
+
+### Aufgabe 5
+
+```csharp
+int wahl;
+do
+{
+    ZeigeMenue();
+    wahl = LeseZahl("Auswahl", 0, 4);
+    if (wahl != 0)
+    {
+        int a = LeseZahl("Erste Zahl (-1000 bis 1000)", -1000, 1000);
+        int b = LeseZahl("Zweite Zahl (-1000 bis 1000)", -1000, 1000);
+        switch (wahl)
+        {
+            case 1:
+                Console.WriteLine("Ergebnis: " + Addiere(a, b));
+                break;
+            case 2:
+                Console.WriteLine("Ergebnis: " + Subtrahiere(a, b));
+                break;
+            case 3:
+                Console.WriteLine("Ergebnis: " + Multipliziere(a, b));
+                break;
+            case 4:
+                if (b == 0)
+                    Console.WriteLine("Division durch 0 ist nicht möglich.");
+                else
+                    Console.WriteLine("Ergebnis: " + Dividiere(a, b));
+                break;
+        }
+    }
+}
+while (wahl != 0);
+Console.WriteLine("Auf Wiedersehen!");
+
+void ZeigeMenue()
+{
+    Console.WriteLine();
+    Console.WriteLine("1) Addieren");
+    Console.WriteLine("2) Subtrahieren");
+    Console.WriteLine("3) Multiplizieren");
+    Console.WriteLine("4) Dividieren");
+    Console.WriteLine("0) Beenden");
+}
+
+int LeseZahl(string aufforderung, int min, int max)
+{
+    int zahl;
+    do
+    {
+        Console.Write(aufforderung + " [" + min + " bis " + max + "]: ");
+        zahl = Convert.ToInt32(Console.ReadLine());
+        if (zahl < min || zahl > max)
+            Console.WriteLine("Ungültige Eingabe.");
+    }
+    while (zahl < min || zahl > max);
+    return zahl;
+}
+
+int Addiere(int a, int b)
+{
+    return a + b;
+}
+
+int Subtrahiere(int a, int b)
+{
+    return a - b;
+}
+
+int Multipliziere(int a, int b)
+{
+    return a * b;
+}
+
+double Dividiere(int a, int b)
+{
+    return (double)a / b;
+}
+```
+
+---
+
+## Listen & Arrays
+
+### Aufgabe 1
+
+a)
+```csharp
+4
+42
+24
+51
+```
+
+b)
+```csharp
+3
+10 7 3
+2
+False
+```
+
+c)
+```csharp
+Cem
+4
+Eva
+Anna, Cem, Dina, Eva
+Eva
+```
+
+---
+
+### Aufgabe 2
+
+- Zeile 05: `farben.length` geht nur bei Arrays. Bei Listen braucht es `.Count`
+- Zeile 07: Der Index 3 existiert nicht -> Out of range
+
+---
+
+### Aufgabe 3
+
+```csharp
+// Hauptprogramm
+List<string> items = new List<string>();
+string item = "";
+
+Console.WriteLine("Gib so viele Gegenstaende ein, wie du möchtest. Oder beende die Erfassung mit der Eingabetaste: ");
+
+do
+{
+    item = Console.ReadLine();
+    // Nur hinzufügen, wenn die Eingabe nicht leer ist
+    if (!string.IsNullOrEmpty(item))
+    {
+        items.Add(item);
+    }
+} while (item != "");
+
+for (int i = 0; i < items.Count; i++)
+{
+    Console.WriteLine($"{i + 1}. {items[i]}");
+}
+
+Console.WriteLine();
+Console.WriteLine("Suche einen Gegenstand, den du entfernen möchtest:");
+string removable = Console.ReadLine();
+
+if (items.Remove(removable))
+{
+    Console.WriteLine("Der Gegenstand wurde entfernt.");
+}
+else
+{
+    Console.WriteLine("Dieser Gegenstand ist nicht in der Liste.");
+}
+
+Console.WriteLine();
+items.Sort();
+
+Console.WriteLine(string.Join(", ", items));
+```
+
+---
+
+### Aufgabe 4
+
+```csharp
+50
+40 // Die void-Funktion ErhoeheZahl gibt nichts zurück und hat keinen Einfluss auf "wert"
+115
+```
+
+---
+
+### Aufgabe 5
+
+```csharp
+List<int> points = new List<int> {};
+
+// Punkte zur Liste hinzufügen
+AddPointsToList();
+
+// Anzahl Zauberschüler
+Console.WriteLine($"Anzahl Zauberschüler in der Liste: {points.Count}");
+Console.WriteLine($"Höchste erreichte Punktzahl: {Maximum(points)}");
+Console.WriteLine($"Tiefste erreichte Punktzahl: {Minimum(points)}");
+Console.WriteLine($"Durchschnittlich erreichte Punktzahl: {Average(points):F1}");
+Console.WriteLine($"Anzahl bestandene Prüfungen: {NumberOfPassed(points):F1}");
+
+// Funktionen
+void AddPointsToList()
+{
+    int p = 0;
+    int i = 1;
+    Console.WriteLine("Gib für jeden Zauberschüler die erreichte Punktzahl [0-100] ein. Mit '-1' beendest du die Eingabe.");
+    do
+    {
+        Console.Write($"Schüler {i}: ");
+        p = int.Parse(Console.ReadLine());
+        if (p < 0 || p > 100)
+            break;
+        points.Add(p);
+        i++;
+    } while (p >= 0 && p <= 100);
+}
+
+double Average(List<int> list)
+{
+    double sum = 0;
+    foreach (int e in list)
+    {
+        sum += e;
+    }
+    double average = sum / list.Count;
+    return average;
+}
+
+double Maximum(List<int> list)
+{
+    list.Sort();
+    return list[list.Count-1];
+}
+
+double Minimum(List<int> list)
+{
+    list.Sort();
+    return list[0];
+}
+
+double NumberOfPassed(List<int> list)
+{
+    list.Sort();
+    int lastIndex = list.Count-1;
+    for (int i = lastIndex; i >= 0; i--)
+    {
+        if (list[i] < 50)
+            list.RemoveAt(i);
+    }
+    return list.Count;
+}
+```
