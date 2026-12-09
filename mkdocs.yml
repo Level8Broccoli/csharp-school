@@ -54,3 +54,5 @@ nav:
       - C#-Programm anlegen und ausführen: ressourcen/csharp-projekt.md
       - Klassenregeln: ressourcen/regeln.md
       - Lösungen: ressourcen/loesungen.md
+  - Tutor-Prompts:
+      - Arrays & Listen: schueler/arrays-listen-ki.md
